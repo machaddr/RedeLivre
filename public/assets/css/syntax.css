@@ -1,0 +1,36 @@
+main pre:has(> code) {
+    max-width: 100%; overflow: auto; margin: .8rem 0; padding: .8rem 1rem;
+    color: #173840; background: #f4f8fa; border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--brand); text-align: left; direction: ltr; tab-size: 4;
+}
+main pre > code, #code-block #snippet { font: .9rem/1.6 Consolas, "Liberation Mono", monospace; }
+main pre > code { color: inherit; background: none; padding: 0; white-space: pre; }
+main pre[data-language]::before {
+    content: attr(data-language); display: block; position: sticky; left: 0;
+    margin-bottom: .4rem; color: var(--muted); font: 600 .8rem var(--font-heading);
+}
+.hljs-comment, .hljs-quote { color: #50686b; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-meta { color: #743578; font-weight: 650; }
+.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-addition, .hljs-attribute { color: #00684f; }
+.hljs-type, .hljs-name, .hljs-title, .hljs-section, .hljs-built_in { color: #005693; }
+.hljs-number, .hljs-literal, .hljs-attr, .hljs-bullet, .hljs-variable, .hljs-deletion { color: #92380e; }
+#code-block {
+    width: min(660px, 94vw); max-width: 94vw; max-height: 90dvh; padding: 0 1.15rem 1.15rem;
+    color: var(--brand); border: 1px solid var(--brand); overscroll-behavior: contain;
+}
+#code-block::backdrop { background: rgb(7 42 54 / 48%); }
+#code-block h2 { margin: 0 -1.15rem 1rem; padding: .7rem 1.15rem; background: var(--brand); color: white; font: bold 1.15rem var(--font-heading); }
+#code-block :is(select, textarea) { width: 100%; display: block; margin: .25rem 0 .85rem; }
+#code-block #snippet { min-height: 5rem; height: clamp(5rem, 23svh, 15rem); tab-size: 4; }
+#code-sample pre { margin-top: .25rem; height: clamp(4.5rem, 19svh, 13rem); scrollbar-gutter: stable; overflow-anchor: none; }
+#code-sample pre::before { display: none; }
+#code-sample code:empty::after { content: attr(data-hint); color: var(--muted); font: .95rem var(--font-body); }
+html:has(#code-block[open]) { overflow: hidden; }
+@media (max-height: 610px) {
+    #code-block { max-height: 96dvh; padding: 0 .85rem .75rem; }
+    #code-block h2 { margin: 0 -.85rem .55rem; padding: .45rem .85rem; }
+    #code-block :is(select, textarea), #code-sample pre { margin-bottom: .4rem; }
+}
+#code-block [role=alert] { color: var(--danger); }
+#code-block .editor-actions { gap: .55rem; }
+#code-block .button { min-width: 0; }

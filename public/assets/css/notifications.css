@@ -1,0 +1,35 @@
+.notifications { max-width: 860px; margin: 0 auto; display: grid; gap: 1rem; }
+.notifications header, .notifications :is(h1,h2,.inbox-header a,.inbox-action,li) {
+    display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+}
+.notifications :is(h1,h2,form,ul) { margin: 0; }
+.notifications ul { padding: 0; list-style: none; }
+.notifications header { justify-content: space-between; }
+.inbox-header h1 { margin-right: auto; }
+.inbox-header a { font: 600 1rem var(--font-heading); }
+.inbox-empty, .inbox-group { background: white; border: 1px solid var(--frame); }
+.inbox-empty { display: grid; justify-items: center; gap: .65rem; padding: 2rem 1rem; text-align: center; }
+.inbox-empty > span { display: grid; place-items: center; width: 44px; height: 40px; background: var(--pale); border: 1px solid var(--border); }
+.inbox-empty p { margin: 0 0 .45rem; color: var(--muted); }
+.inbox-count {
+    display: inline-block; font: 650 .94rem/1.5 var(--font-heading); min-width: 1.55rem;
+    color: var(--brand); background: #e4f1f3; border: 1px solid var(--frame); text-align: center; padding: 0 .3rem;
+}
+.inbox-group header { background: var(--bar); padding: .6rem 1rem; }
+.inbox-group h2 { font-size: 1.12rem; color: white; }
+.inbox-group li { padding: .6rem 1rem; }
+.inbox-group li + li { border-top: 1px solid var(--border); }
+.inbox-group li:hover { background: var(--pale); }
+.inbox-entry { display: grid; flex: 1 1 14rem; min-width: 0; color: var(--muted); gap: .16rem; font-size: .92rem; }
+.inbox-entry strong { color: var(--brand); font: 630 1.08rem/1.3 var(--font-heading); }
+.inbox-entry .icon { vertical-align: middle; }
+.inbox-entry time { font-size: .84rem; }
+.inbox-entry:hover { text-decoration: none; }
+.inbox-entry[href]:hover strong { text-decoration: underline; }
+.inbox-action .button { min-height: 34px; padding: .3rem .6rem; font-size: .93rem; }
+@media (max-width: 580px) {
+    .inbox-header { margin-top: .2rem; }
+    .inbox-header h1 { width: 100%; }
+    .inbox-action .button { min-height: 40px; }
+    .inbox-group li { padding: .9rem; }
+}

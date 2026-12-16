@@ -1,0 +1,103 @@
+/* Search is a standard GET form. Filters are shareable, including without JS. */
+.finder {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+}
+.finder-form, .finder-empty, .finder-group {
+    background: var(--surface);
+    border: 1px solid var(--frame);
+    box-shadow: var(--shadow);
+}
+.finder-form {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.15rem 1.25rem;
+    border-top: 3px solid var(--brand);
+}
+.finder h1, .finder h2, .finder-empty p { margin: 0; }
+.finder h1 { font-size: 1.6rem; padding-inline-end: .75rem; }
+.finder-form input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    background: white;
+    font: inherit;
+    border: 1px solid var(--frame);
+    padding: .5rem .85rem;
+    color: var(--text);
+    border-radius: 2px;
+}
+.finder-form button { min-height: 46px; gap: .5rem; }
+.finder-tabs {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 1px;
+    border: 1px solid var(--brand);
+}
+.finder-tabs a {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.25;
+    min-height: 44px;
+    padding: .55rem;
+    color: white;
+    background: var(--brand);
+}
+.finder-tabs a[aria-current] {
+    color: var(--brand);
+    background: transparent;
+    outline: 1px solid var(--brand);
+    text-decoration: none;
+}
+.finder-empty { display: grid; gap: .65rem; padding: 1.25rem; }
+.finder-empty h2 { font-size: 1.2rem; }
+.finder-empty a, .finder-group header, .finder-group h2, .finder-group header a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.finder-group header {
+    justify-content: space-between;
+    padding: .55rem 1rem;
+    min-height: 45px;
+    flex-wrap: wrap;
+    background: var(--brand);
+}
+.finder-group h2, .finder-group header a { color: white; }
+.finder-group h2 { font-size: 1.15rem; }
+.finder-group ul { list-style: none; margin: 0; padding: 0; }
+.finder-group li + li { border-top: 1px solid var(--border); }
+.finder-row {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    gap: .9rem;
+    align-items: center;
+    padding: 1rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+.finder-group li:nth-child(even) { background: var(--pale); }
+.finder-row:is(:hover, :focus-visible) { background: #e9f2f4; text-decoration: none; }
+.finder-row:hover strong { text-decoration: underline; }
+.finder-copy { display: grid; gap: .1rem; }
+.finder-copy strong { font-size: 1.1rem; color: var(--brand); }
+.finder-copy small, .finder-row > .icon { color: var(--muted); font-size: .925rem; }
+.finder-copy > span { margin-top: .2rem; }
+[dir="rtl"] .finder a .icon { transform: scaleX(-1); }
+@media (max-width: 660px) {
+    .finder-form { padding: .9rem; grid-template-columns: minmax(0,1fr) auto; gap: .55rem; }
+    .finder h1 { grid-column: 1/-1; font-size: 1.35rem; }
+    .finder-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .finder-tabs a:first-child { grid-column: 1/-1; }
+    .finder-row { gap: .65rem; padding: .85rem; }
+}
+@media (max-width: 450px) {
+    .finder-form button { width: 46px; padding: .5rem; }
+    .finder-form button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

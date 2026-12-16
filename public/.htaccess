@@ -1,0 +1,34 @@
+Options -Indexes
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType font/woff2 "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 week"
+    ExpiresByType image/svg+xml "access plus 1 day"
+</IfModule>
+RewriteEngine On
+# Uploaded files are data. Deny requests for script extensions before
+# Apache decides how to handle an existing path, including multi-extensions.
+RewriteRule ^uploads/.*\.(?:php[0-9]*|pht(?:ml?)?|phar|cgi|pl|py|asp[x]?|shtml)(?:[./]|$) - [F,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+<IfModule mod_headers.c>
+    SetEnvIfNoCase Request_URI "^/chats/[^/]+/stream" allow_chat_frame=1
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+
+    Header always unset X-Frame-Options env=allow_chat_frame
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" env=allow_chat_frame
+
+    Header always set X-Frame-Options "DENY" env=!allow_chat_frame
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" env=!allow_chat_frame
+</IfModule>

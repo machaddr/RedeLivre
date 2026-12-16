@@ -1,0 +1,65 @@
+# A server's identity, local overrides and maintenance backups
+/config/*
+!/config/app.example.php
+!/config/languages.php
+!/config/credits.json
+.env
+.env.*
+!.env.example
+*.local.php
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+auth.json
+keys.json
+
+# State belongs to an instance. Only the empty directory markers ship.
+/storage/*
+!/storage/cache/
+!/storage/logs/
+/storage/cache/*
+/storage/logs/*
+!/storage/cache/.gitkeep
+!/storage/logs/.gitkeep
+/public/uploads/
+/backups/
+*.sql
+!/database/schema.sql
+!/database/migrations/[0-9][0-9][0-9]_*.sql
+*.sql.*
+*.dump
+*.sqlite*
+*.bak
+*.orig
+*.log
+
+# Installed dependencies, exports and development tools
+/vendor/
+/node_modules/
+/dist/
+/*.zip
+*.phar
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/test-results/
+/playwright-report/
+/*.jsonl
+/live.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Local client checkout
+/android/
+
+# Instance-specific maintenance tools
+/scripts/update/
+/tests/cpanel_update.py

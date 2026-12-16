@@ -1,0 +1,41 @@
+name: Check the web distribution
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y mariadb-server mariadb-client php-cli php-gd php-intl php-mbstring php-mysql php-xml php-zip
+      - name: Install locked PHP packages
+        run: |
+          composer validate --strict
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          composer check-platform-reqs --no-dev
+          composer audit --locked
+          php scripts/instance.php hosting
+      - name: Check PHP, scripts, languages and syntax highlighting
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n1 php -l >/dev/null
+          bash -n scripts/setup.sh
+          bash -n scripts/install.sh
+          python3 tests/translations.py --check-coverage
+          node tests/syntax.mjs
+      - name: Build and verify both archives
+        run: |
+          python3 scripts/package.py
+          python3 tests/distribution.py
+      - name: Test installation, upgrade and federation
+        run: |
+          python3 tests/release.py
+          python3 tests/federation.py
